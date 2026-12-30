@@ -1,0 +1,103 @@
+import type { Dictionary } from "./types.ts";
+
+const pips = [
+  "1 ponto",
+  "2 pontos",
+  "3 pontos",
+  "4 pontos",
+  "5 pontos",
+  "6 pontos",
+  "7 pontos",
+  "8 pontos",
+  "9 pontos",
+] as const;
+
+export const ptBR: Dictionary = {
+  docTitle: "Sudoku — Treinando Lógica",
+  description:
+    "Sudoku com números, letras, grego, hebraico, romano, dados ou qualquer conjunto de nove símbolos.",
+  eyebrow: "Sudoku de símbolos",
+  wordmark: "Sudoku",
+  lede: "Linha, coluna e bloco — cada símbolo, uma só vez.",
+  source: "Código",
+  language: "Idioma",
+  mute: "Silenciar",
+  unmute: "Ativar som",
+  sets: {
+    digits: {
+      name: "Números",
+      names: ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+    },
+    latin: {
+      name: "Letras",
+      names: ["A", "B", "C", "D", "E", "F", "G", "H", "I"],
+    },
+    greek: {
+      name: "Grego",
+      names: ["alfa", "beta", "gama", "delta", "épsilon", "zeta", "eta", "teta", "iota"],
+    },
+    hebrew: {
+      name: "Hebraico",
+      names: ["alef", "bet", "guímel", "dálet", "hê", "vav", "záin", "chet", "tet"],
+    },
+    roman: {
+      name: "Romano",
+      names: ["Ⅰ", "Ⅱ", "Ⅲ", "Ⅳ", "Ⅴ", "Ⅵ", "Ⅶ", "Ⅷ", "Ⅸ"],
+    },
+    pips: { name: "Dados", names: pips },
+  },
+  custom: "Próprio",
+  moreSets: "Mais",
+  symbolSlot: (n) => `Símbolo ${n}`,
+  customOk: "O quadro continua o mesmo. Só a face muda.",
+  customBad: "Use nove símbolos diferentes.",
+  progress: (filled, holes) => `${filled}/${holes} casas`,
+  hints: (n) => `${n} ${n === 1 ? "dica" : "dicas"}`,
+  record: (time) => `recorde ${time}`,
+  noRecord: "sem recorde",
+  wins: (n) => `${n} ${n === 1 ? "vitória" : "vitórias"}`,
+  board: "Tabuleiro",
+  empty: "vazia",
+  cell: (row, col, name, given, selected, conflict) =>
+    `Linha ${row}, coluna ${col}, ${name}${given ? ", dada" : ""}${selected ? ", selecionada" : ""}${conflict ? ", em conflito" : ""}`,
+  pad: "Símbolos",
+  setsLabel: "Conjunto de símbolos",
+  keyOrder: "No teclado, 1 a 9 seguem esta ordem.",
+  keyArrows: "Setas movem. N anota. Z desfaz.",
+  notes: "Anotar",
+  erase: "Apagar",
+  undo: "Desfazer",
+  hint: "Dica",
+  showErrors: "Marcar erros",
+  errorsOn: "Erros marcados",
+  nextDifficulty: "Dificuldade do próximo quadro",
+  diff: { easy: "Fácil", medium: "Médio", hard: "Difícil" },
+  abandonTitle: "Abandonar quadro",
+  abandonAsk: "Abandonar este quadro?",
+  abandon: "Abandonar",
+  keep: "Continuar",
+  tracing: "Traçando…",
+  newGame: "Novo jogo",
+  complete: "Completo",
+  asideHint: "Com dica, o tempo fica de fora do recorde.",
+  recordLevel: "Recorde deste nível.",
+  recordIs: (time) => `Recorde: ${time}`,
+  closedClean: "Quadro fechado sem furos.",
+  another: "Outro quadro",
+  undoLast: "Desfazer última",
+  liveWin: "Quadro completo.",
+  guideSummary: "Como jogar",
+  guidePlayTitle: "O jogo",
+  guidePlay:
+    "O quadro tem 9 linhas, 9 colunas e nove blocos de 3×3. A meta é preencher cada casa vazia de modo que cada linha, cada coluna e cada bloco tenha os nove símbolos, cada um uma só vez.",
+  guideExample:
+    "Chega-se lá por eliminação. Se uma linha já mostra 1, 2, 3, 4, 6, 7, 8 e 9, a casa vazia só pode ser 5 — os outros oito já estão nessa linha. A mesma verificação vale numa coluna, dentro de um bloco, e com qualquer outro conjunto: uma linha com A até H e um vão só pode ser I.",
+  guideTrainTitle: "O que treina",
+  guideTrain:
+    "Sudoku não é aritmética. Não há soma, ordem nem conta. Os nove símbolos são apenas nove rótulos distintos, por isso você pode alternar entre números, letras, grego, hebraico, romano, dados ou o seu próprio conjunto no meio da partida e a lógica continua a mesma. Trocar os símbolos quando travar ajuda a quebrar a fixação visual.",
+  guidePracticeTitle: "Como praticar",
+  guideEasy: "Fácil: varredura de linhas, colunas e blocos em busca de únicos evidentes e ocultos.",
+  guideMedium: "Médio: anotações disciplinadas e reduções entre um bloco e uma linha.",
+  guideHard:
+    "Difícil: pares e trios nas anotações, cadeias de eliminação e paciência sistemática. As pistas sempre deixam uma solução só.",
+};
